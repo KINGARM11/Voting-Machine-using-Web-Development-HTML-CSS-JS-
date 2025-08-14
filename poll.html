@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background-color: #b9e1ff;
+        }
+
+        #que {
+            font-size: 35px;
+            font-style: arial;
+            font-weight: bolder;
+            border: 3px solid black;
+            width: 800px;
+        }
+
+        #que::placeholder {
+            font-size: 20px;
+            text-align: center;
+        }
+
+        input[type=radio] {
+            border: 0px;
+            width: 3%;
+            height: 23px;
+        }
+
+        label {
+            font-size: 30px;
+            font-weight: bolder;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        #votee {
+            width: 220px;
+            height: 100px;
+            font-size: 30px;
+            background-color: black;
+            border: 4px solid;
+            border-radius: 73px;
+            font-weight: bolder;
+            color: white;
+            margin-top: 26px;
+            margin-left: 39px;
+            position: absolute;
+        }
+
+        #cou {
+            width: 220px;
+            height: 100px;
+            font-size: 30px;
+            background-color: black;
+            border: 4px solid;
+            border-radius: 73px;
+            font-weight: bolder;
+            margin-top: 26px;
+            color: white;
+            margin-left: 400px;
+            position: absolute;
+        }
+
+        h1 {
+            font-size: 60px;
+            margin-left: -8px;
+            margin-top: -12px;
+            border: 2px solid black;
+            width: 1533px;
+            height: 100px;
+            text-align: center;
+            padding-top: 37px;
+            background-color: #b9ff7f;
+            font-family: rockwell;
+            text-decoration: underline;
+        }
+
+        #results {
+            margin-left: 1049px;
+            margin-top: -430px;
+            font-size: 20px;
+            font-weight: bolder;
+            font-family: arial;
+        }
+
+        #votee:hover {
+            background-color: rgb(230, 246, 6);
+            font-weight: bolder;
+            font-size: 31px;
+            color: black;
+        }
+
+        #cou:hover {
+            background-color: rgb(230, 246, 6);
+            font-weight: bolder;
+            font-size: 31px;
+            color: black;
+        }
+
+        #results {
+            visibility: hidden;
+        }
+
+        .custom-success-icon .swal2-success-line-tip,
+        .custom-success-icon .swal2-success-line-long {
+            background-color: darkgreen !important;
+        }
+
+        .custom-success-icon .swal2-success-ring {
+            border-color: darkgreen !important;
+        }
+
+        .icon2 {
+            border-color: skyblue !important;
+        }
+        .icon1 {
+            border-color: salmon !important;
+        } 
+
+        .swal2-title-custom {
+            font-family: Arial, sans-serif;
+        }
+
+        #results #countA {
+            font-size: 50px;
+        }
+
+        #bjp {
+            width: 60px;
+            height: 60px;
+            position: absolute;
+            margin-left: 6px;
+            margin-top: -9px;
+            border-radius: 100%;
+        }
+
+        #congress {
+            width: 60px;
+            height: 60px;
+            position: absolute;
+            margin-left: 33px;
+            margin-top: -9px;
+            border-radius: 100%;
+        }
+
+        #bsp {
+            width: 65px;
+            height: 65px;
+            position: absolute;
+            margin-left: 13px;
+            margin-top: -9px;
+            border-radius: 100%;
+        }
+
+        #sp {
+            width: 60px;
+            height: 60px;
+            position: absolute;
+            margin-left: 6px;
+            margin-top: -9px;
+            border-radius: 100%;
+        }
+
+        #aap {
+            width: 60px;
+            height: 60px;
+            position: absolute;
+            margin-left: 18px;
+            margin-top: -9px;
+            border-radius: 100%;
+        }
+
+        #cpi {
+            width: 60px;
+            height: 60px;
+            position: absolute;
+            margin-left: 17px;
+            margin-top: -9px;
+            border-radius: 100%;
+        }
+
+        .reset {
+            width: 220px;
+            height: 100px;
+            font-size: 30px;
+            background-color: black;
+            border: 4px solid;
+            border-radius: 73px;
+            font-weight: bolder;
+            margin-top: 26px;
+            color: white;
+            margin-left: 800px;
+            position: absolute;
+        }
+
+        .reset:hover {
+            background-color: rgb(230, 246, 6);
+            font-weight: bolder;
+            font-size: 31px;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="question">
+        <h1>VOTING MACHINE</h1>
+    </div><br><br><br>
+    <div class="option">
+        <input type="radio" name="poll" id="AA" value="A"><label for="">BJP(BARATIYA JANTA PARTY)</label><img
+            src="bjp.jpg" alt="" id="bjp"><br><br>
+        <input type="radio" id="BB" name="poll" value="B"><label for="">CONGRESS PARTY</label><img src="congress.png"
+            alt="" id="congress"><br><br>
+        <input type="radio" name="poll" id="CC" value="C"><label for="">BSP(BAHUJAN SAMAJ PARTY)</label><img src="bsp.png" alt="" id="bsp"><br><br>
+        <input type="radio" id="DD" name="poll" value="D"><label for="">SAMAJWADI PARTY</label><img src="sp.png" alt="" id="sp"><br><br>
+        <br><input type="radio" id="EE" name="poll" value="E"><label for="">AAM AADMI PARTY</label><img src="aap.jpg" alt="" id="aap"><br><br>
+        <input type="radio" id="FF" name="poll" value="F"><label for="">COMMUNIST PARTY OF INDIA</label><img src="cpi.jpg" alt="" id="cpi"><br><br>
+        <button id="votee" onclick="voter()">Submit Vote</button>
+        <button id="cou" onclick="counts()">Total Count</button>
+        <button class="reset" onclick="resetVotes()">Reset Votes</button>
+    </div>
+    <div id="results">
+        <p>Votes for BJP(BARATIYA JANTA PARTY): <span id="countA">0</span></p>
+        <p>Votes for CONGRESS: <span id="countB">0</span></p>
+        <p>Votes for BSP(BAHUJAN SAMAJ PARTY): <span id="countC">0</span></p>
+        <p>Votes for SAMAJWADI PARTY: <span id="countD">0</span></p>
+        <p>Votes for AAM AADMI PARTY: <span id="countE">0</span></p>
+        <p>Votes for COMMUNIST PARTY OF INDIA: <span id="countF">0</span></p>
+    </div>
+    <script>
+        let countA = 0;
+        let countB = 0;
+        let countC = 0;
+        let countD = 0;
+        let countE = 0;
+        let countF = 0;
+
+        function voter() {
+            const selectop = document.querySelector('input[name="poll"]:checked');
+            if (selectop) {
+                switch (selectop.value) {
+                    case 'A':
+                        countA++;
+                        break;
+                    case 'B':
+                        countB++;
+                        break;
+                    case 'C':
+                        countC++;
+                        break;
+                    case 'D':
+                        countD++;
+                        break;
+                    case 'E':
+                        countE++;
+                        break;
+                    case 'F':
+                        countF++;
+                        break;
+                }
+                Swal.fire({
+                    title: 'Vote Has Been Submitted Successfully!',
+                    text: ' ',
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    customClass: {
+                        title: 'swal2-title-custom',
+                        icon: 'custom-success-icon'
+                    }
+                });
+                selectop.checked = false
+            } else {
+                Swal.fire({
+                    title: 'Please Click on an Option before Submit',
+                    text: ' ',
+                    icon: 'info',
+                    confirmButtonText: 'OK',
+                    customClass: {
+                        title: 'swal2-title-custom',
+                        icon: 'icon2'
+                    }
+                });
+            }
+        }
+
+        function counts() {
+            Swal.fire({
+                icon: 'success',
+                html: `
+                    <h3 style="text-decoration: underline;text-transform: uppercase;font-size:30px;font-weight:bolder;font-family: verdana;">Count Updated Successfully</h3> <br>
+                    <p style="font-size:20px;font-family:arial; font-weight:bolder;margin-left: -22px;">1. Votes for BJP (BARATIYA JANTA PARTY): <span style=";font-size: 32px;margin-top: -6px;position: absolute;margin-left: 12px;color: darkblue;">${countA}</span></p>
+
+                    <p style="font-size:20px;font-family:arial; font-weight:bolder;margin-left: -134px;">2. Votes for CONGRESS PARTY:  <span style=";font-size: 32px;margin-top: -6px;position: absolute;margin-left: 14px;color: darkblue;">${countB}</span></p>
+
+                    <p style="font-size:20px;font-family:arial; font-weight:bolder;margin-left: -16px;">3. Votes for BSP (BAHUJAN SAMAJ PARTY):  <span style=";font-size: 32px;margin-top: -6px;position: absolute;margin-left: 6px;color: darkblue;">${countC}</span></p>
+
+                    <p style="font-size:20px;font-family:arial; font-weight:bolder;margin-left: -128px;">4. Votes for SAMAJWADI PARTY:  <span style=";font-size: 32px;margin-top: -6px;position: absolute;margin-left: 6px;color: darkblue;">${countD}</span></p>
+
+                    <p style="font-size:20px;font-family:arial; font-weight:bolder;margin-left: -134px;">5. Votes for AAM AADMI PARTY:  <span style=";font-size: 32px;margin-top: -6px;position: absolute;margin-left: 12px;color: darkblue;">${countE}</span></p>
+
+                    <p style="font-size:20px;font-family:arial; font-weight:bolder;margin-left: -32px;">6. Votes for COMMUNIST PARTY OF INDIA:  <span style=";font-size: 32px;margin-top: -6px;position: absolute;margin-left: 22px;color: darkblue;">${countF}</span></p>
+                `,
+                customClass: {
+                    icon: 'custom-success-icon'
+                }
+            });
+        }
+
+        function resetVotes() {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'Do you really want to reset all votes?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, Reset!',
+                cancelButtonText: 'Cancel',
+                customClass: {
+                    title: 'swal2-title-custom',
+                    icon: 'icon1'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    countA = 0;
+                    countB = 0;
+                    countC = 0;
+                    countD = 0;
+                    countE = 0;
+                    countF = 0;
+                    displayResults();
+                    Swal.fire({
+                        title: 'Votes Reset Successfully',
+                        text: 'All votes have been Reset.',
+                        icon: 'success',
+                        confirmButtonText: 'OK',
+                        customClass: {
+                            title: 'swal2-title-custom',
+                            icon: 'custom-success-icon'
+                        }
+                    });
+                }
+            });
+        }
+
+        function displayResults() {
+            document.getElementById('countA').innerText = countA;
+            document.getElementById('countB').innerText = countB;
+            document.getElementById('countC').innerText = countC;
+            document.getElementById('countD').innerText = countD;
+            document.getElementById('countE').innerText = countE;
+            document.getElementById('countF').innerText = countF;
+        }
+    </script>
+</body>
+
+</html>
